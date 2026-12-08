@@ -1,5 +1,6 @@
 "use client";
 
+import { ABOUT_SERVICES } from "./services";
 import { LazyImage } from "@/components/ui/LazyImage";
 import { useCountUp } from "@/hooks/useCountUp";
 import styles from "./AboutHero.module.css";
@@ -8,7 +9,7 @@ const STATS = [
   { target: 11, label: "Years Experience" },
   { target: 200, label: "Projects Completed" },
   { target: 50, label: "Team Members" },
-  { target: 8, label: "Expertise Areas" },
+  { target: ABOUT_SERVICES.length, label: "Expertise Areas" },
 ];
 
 function HeroStat({ target, label }: { target: number; label: string }) {
@@ -26,8 +27,8 @@ export function AboutHero() {
     <section className={styles.hero}>
       <div className={styles.bg}>
         <LazyImage
-          src="/images/projects/SAPPHIRE TOWER BLUEWATER LAGOS/20230510_144251.jpg"
-          alt="Sapphire Tower Bluewater Lagos"
+          src="/images/projects/BLOOM TOWERS/BLOOM 4A copy.jpg"
+          alt="Architectural rendering of Bloom Towers"
           fill
           priority
           sizes="100vw"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ABOUT_SERVICES } from "@/components/about/services";
 import { AboutHero } from "@/components/about/AboutHero";
 import { ClientsPartnersTabs } from "@/components/about/ClientsPartnersTabs";
 import { LazyImage } from "@/components/ui/LazyImage";
@@ -16,17 +17,6 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl("/about") },
   openGraph: { title: TITLE, description: DESCRIPTION, url: absoluteUrl("/about") },
 };
-
-const EXPERTISE = [
-  { icon: "bx-edit", title: "Architectural Planning, Design & Documentation", desc: "Comprehensive architectural services from conceptualization through detailed construction documentation.", tags: ["View Projects", "Learn More"] },
-  { icon: "bx-hard-hat", title: "Construction Management", desc: "Expert oversight of construction processes ensuring quality, timeline adherence, and budget management.", tags: ["Our Projects", "Get Quote"] },
-  { icon: "bx-building", title: "Building Construction", desc: "Full-scale construction services delivering exceptional quality in every project we undertake.", tags: ["Construction", "Certified"] },
-  { icon: "bx-home-heart", title: "Interior Design", desc: "Creating interior spaces that blend aesthetics with functionality for enhanced user experience.", tags: ["Interior Design", "Gallery"] },
-  { icon: "bx-task", title: "Project Management", desc: "Strategic project coordination ensuring seamless execution from inception to completion.", tags: ["Project Mgmt", "Inquire"] },
-  { icon: "bx-building-house", title: "Real Estate Development", desc: "Strategic real estate development solutions that maximize value and market potential.", tags: ["Real Estate", "Portfolio"] },
-  { icon: "bxs-flame", title: "Architectural Fire Consultancy", desc: "Specialized fire safety design and consultancy ensuring compliance with international fire codes.", tags: ["Fire Safety", "Consult"], badge: "New" },
-  { icon: "bx-leaf", title: "Green Buildings Documentation & Advisory", desc: "Sustainable building solutions with EDGE and LEED documentation and advisory services.", tags: ["Green Buildings", "Certifications"], badge: "New" },
-];
 
 const ETHOS = [
   { title: "Curiosity", desc: "We approach each project with an inquisitive mindset, exploring innovative solutions that push the boundaries of conventional design." },
@@ -76,7 +66,7 @@ export default function AboutPage() {
               <p className={styles.paragraph}>
                 Our revised portfolio spans projects such as Sapphire Tower, Promasidor Nigeria Head Office,
                 Odunayo&apos;s House Iju, FUPRE campus facilities, Bloom Towers, Oju Olobun Residences, Mandilas
-                Tower and No. 24 Awolowo Road. From concept development to construction management, every TBP
+                Tower and No. 24 Awolowo Road. From concept development to project completion, every TBP
                 project reflects a deep commitment to functionality, beauty, cultural resonance and dependable
                 delivery.
               </p>
@@ -114,13 +104,13 @@ export default function AboutPage() {
             <h2 className={styles.sectionTitle}>Areas of Specialization</h2>
             <div className={styles.divider} />
             <p className={styles.sectionDesc}>
-              Our comprehensive range of services covers every aspect of the architectural and construction
-              process, from initial concept to project completion.
+              Our practice brings together five areas of expertise to support clients from initial concept to
+              project completion.
             </p>
           </header>
 
           <div className={styles.expertiseGrid}>
-            {EXPERTISE.map((item, i) => (
+            {ABOUT_SERVICES.map((item, i) => (
               <div key={`${item.title}-${i}`} className={styles.expertiseCard}>
                 {item.badge && <span className={styles.newBadge}>{item.badge}</span>}
                 <div className={styles.expertiseIcon}>

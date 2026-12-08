@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ABOUT_SERVICES } from "@/components/about/services";
 import { useState, type FormEvent } from "react";
 import styles from "./Footer.module.css";
 
@@ -27,6 +29,10 @@ const SERVICE_LINKS = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
+  const serviceLinks = pathname === "/about"
+    ? ABOUT_SERVICES.map(({ title }) => ({ href: "#expertise", label: title }))
+    : SERVICE_LINKS;
   const [subscribed, setSubscribed] = useState(false);
 
   function handleSubscribe(event: FormEvent<HTMLFormElement>) {
@@ -74,7 +80,7 @@ export function Footer() {
             <div className={styles.footerColumn}>
               <h4>Our Services</h4>
               <ul className={styles.footerLinks}>
-                {SERVICE_LINKS.map((link, i) => (
+                {serviceLinks.map((link, i) => (
                   <li key={`${link.label}-${i}`}>
                     <Link href={link.href}>
                       <i className="bx bx-chevron-right" aria-hidden="true" />
